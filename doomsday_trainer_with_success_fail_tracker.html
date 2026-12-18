@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Date Trainer (with Timer)</title>
+<style>
+body{font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;background:#f5f5f5;margin:0;transition:background 0.2s}
+.wrap{background:white;padding:25px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.1);width:720px;text-align:center}
+.date{font-size:36px;font-weight:bold;margin:20px 0}
+button{padding:12px;margin:5px;font-size:16px;border-radius:8px;border:1px solid #ccc;cursor:pointer}
+.ok{background:#d1fae5}
+.bad{background:#fee2e2}
+.timer{font-size:20px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h2>Full Date Trainer</h2>
+<div class="date" id="date"></div>
+<div class="timer" id="timer">0.0s</div>
+<div class="timer" id="average">Average: 0.0s</div>
+<div class="timer" id="stats">Successes: 0 | Fails: 0</div>
+<div id="buttons"></div>
+<div id="result"></div>
+<button onclick="newDate()">Next</button>
+</div>
+
+<script>
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const anchors={16:2,17:0,18:5,19:3,20:2,21:0,22:5,23:3,24:2,25:0,26:5,27:3,28:2,29:0,30:5};
+
+let current;
+let startTime=performance.now();
+let timerInterval=null;
+let locked=false;
+let totalTime=0;
+let attempts=0;
+let successes=0;
+let fails=0;
+
+function leap(y){return (y%4===0 && y%100!==0)||y%400===0;}
+
+function yearOffset(y){
+ let yy=y%100;
+ return (Math.floor(yy/12)+(yy%12)+Math.floor((yy%12)/4))%7;
+}
+
+function doomsday(y){
+ return (anchors[Math.floor(y/100)]+yearOffset(y))%7;
+}
+
+function monthAnchor(m,y){
+ const leapYear=leap(y);
+ const arr=[0,leapYear?4:3,leapYear?29:28,14,4,9,6,11,8,5,10,7,12];
+ return arr[m];
+}
+
+function weekday(y,m,d){
+ let doom=doomsday(y);
+ let diff=d-monthAnchor(m,y);
+ diff=((diff%7)+7)%7;
+ return (doom+diff)%7;
+}
+
+function randomDate(){
+ let y=1600+Math.floor(Math.random()*1401);
+ let m=1+Math.floor(Math.random()*12);
+ let daysIn=[31,leap(y)?29:28,31,30,31,30,31,31,30,31,30,31];
+ let d=1+Math.floor(Math.random()*daysIn[m-1]);
+ return {y,m,d};
+}
+
+function show(){
+ let names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ document.getElementById("date").innerText=`${current.d} ${names[current.m-1]} ${current.y}`;
+}
+
+function startTimer(){
+ startTime=performance.now();
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+   let t=(performance.now()-startTime)/1000;
+   document.getElementById("timer").innerText=t.toFixed(1)+"s";
+ },100);
+}
+
+function check(i){
+ if(locked) return;
+ let correct=weekday(current.y,current.m,current.d);
+ let elapsed=(performance.now()-startTime)/1000;
+ clearInterval(timerInterval);
+ locked=true;
+
+ document.getElementById("timer").innerText=elapsed.toFixed(1)+"s";
+
+ let res=document.getElementById("result");
+ if(i===correct){
+   attempts++;
+   totalTime+=elapsed;
+   document.getElementById("average").innerText="Average: "+(totalTime/attempts).toFixed(1)+"s";
+   successes++;
+   document.getElementById("stats").innerText="Successes: "+successes+" | Fails: "+fails;
+   document.body.className="ok";
+   res.innerText="Correct: "+days[correct];
+ } else {
+   document.body.className="bad";
+   fails++;
+   document.getElementById("stats").innerText="Successes: "+successes+" | Fails: "+fails;
+   res.innerText="Wrong: "+days[correct];
+ }
+}
+
+function newDate(){
+ document.body.className="";
+ locked=false;
+ current=randomDate();
+ show();
+ document.getElementById("result").innerText="";
+ startTimer();
+}
+
+let btns=document.getElementById("buttons");
+days.forEach((d,i)=>{
+ let b=document.createElement("button");
+ b.innerText=d;
+ b.onclick=()=>check(i);
+ btns.appendChild(b);
+});
+
+newDate();
+</script>
+</body>
+</html>

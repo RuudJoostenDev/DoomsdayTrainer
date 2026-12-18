@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A meteor striking a calendar page; the red square is "doomsday". -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- glow around the impact -->
+    <path android:pathData="M51,41a20,20 0 1,0 40,0a20,20 0 1,0 -40,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="71" android:centerY="41" android:gradientRadius="20">
+                <item android:offset="0" android:color="#8CFF7A3D" />
+                <item android:offset="1" android:color="#00FF7A3D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- calendar page -->
+    <group android:translateX="-1" android:translateY="2">
+        <path
+            android:fillColor="#FFECEEF5"
+            android:pathData="M37,38h30a6,6 0 0,1 6,6v30a6,6 0 0,1 -6,6h-30a6,6 0 0,1 -6,-6v-30a6,6 0 0,1 6,-6z" />
+        <path
+            android:fillColor="#FF8B7CFF"
+            android:pathData="M37,38h30a6,6 0 0,1 6,6v6h-42v-6a6,6 0 0,1 6,-6z" />
+        <path
+            android:fillColor="#FF1B1730"
+            android:pathData="M41,33.5a2,2 0 0,1 2,2v5a2,2 0 0,1 -4,0v-5a2,2 0 0,1 2,-2zM63,33.5a2,2 0 0,1 2,2v5a2,2 0 0,1 -4,0v-5a2,2 0 0,1 2,-2z" />
+        <path
+            android:fillColor="#FFB9BDCC"
+            android:pathData="M36,55h5v5h-5zM44.5,55h5v5h-5zM53,55h5v5h-5zM61.5,55h5v5h-5zM36,64h5v5h-5zM53,64h5v5h-5zM61.5,64h5v5h-5zM36,72h5v3h-5zM44.5,72h5v3h-5zM53,72h5v3h-5z" />
+        <path
+            android:fillColor="#FFEF4444"
+            android:pathData="M44.5,64h5v5h-5z" />
+    </group>
+
+    <!-- meteor tail -->
+    <path android:pathData="M64.6,34.6Q78,24 96,14Q86,32 77.4,47.4z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="71" android:startY="41" android:endX="95" android:endY="16">
+                <item android:offset="0" android:color="#FFFF8A3D" />
+                <item android:offset="0.55" android:color="#8CFF4D4D" />
+                <item android:offset="1" android:color="#00FF4D4D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M67.5,37.5Q78,29 91,20Q83,32 74.5,44.5z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="71" android:startY="41" android:endX="90" android:endY="21">
+                <item android:offset="0" android:color="#FFFFE7A3" />
+                <item android:offset="1" android:color="#00FFB547" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- meteor head -->
+    <path android:pathData="M62,41a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="69" android:centerY="43" android:gradientRadius="10">
+                <item android:offset="0" android:color="#FFFFF6D6" />
+                <item android:offset="0.45" android:color="#FFFFC24D" />
+                <item android:offset="1" android:color="#FFFF5A36" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- sparks -->
+    <path
+        android:fillColor="#FFFFC24D"
+        android:pathData="M58.9,31a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0zM80,51a1,1 0 1,0 2,0a1,1 0 1,0 -2,0zM56.2,41a0.8,0.8 0 1,0 1.6,0a0.8,0.8 0 1,0 -1.6,0zM75.4,55a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0z" />
+</vector>
